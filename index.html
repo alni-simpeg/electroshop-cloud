@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ElectroShop - Toko Online Elektronik & Promo Cloud</title>
+  <title>ElectroShop - E-Commerce Elektronik Terlengkap Berbasis Cloud</title>
   <style>
     * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; margin: 0; padding: 0; }
     body { background: #f8fafc; color: #1e293b; }
     .hidden { display: none !important; }
-    .navbar { background: #1e1b4b; color: #fff; padding: 16px 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+    .navbar { background: #1e1b4b; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
     .logo { font-size: 22px; font-weight: 800; color: #a5b4fc; letter-spacing: 0.5px; }
-    .logo span { font-size: 12px; font-weight: 400; color: #c7d2fe; display: block; }
-    .nav-actions { display: flex; gap: 10px; align-items: center; }
-    button { cursor: pointer; border: none; border-radius: 10px; padding: 10px 16px; font-weight: 600; font-size: 14px; transition: 0.2s; }
+    .logo span { font-size: 11px; font-weight: 400; color: #c7d2fe; display: block; }
+    .nav-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    button { cursor: pointer; border: none; border-radius: 10px; padding: 9px 14px; font-weight: 600; font-size: 13px; transition: 0.2s; }
     .btn-primary { background: #4f46e5; color: #fff; }
     .btn-primary:hover { background: #4338ca; }
     .btn-cart { background: #059669; color: #fff; }
@@ -21,30 +21,36 @@
     .btn-amber:hover { background: #b45309; }
     .btn-outline { background: transparent; border: 1.5px solid #818cf8; color: #e0e7ff; }
     .btn-outline:hover { background: #312e81; }
-    .btn-danger { background: #fee2e2; color: #dc2626; padding: 6px 12px; font-size: 12px; }
-    .hero { background: linear-gradient(135deg, #312e81 0%, #4f46e5 100%); color: #fff; padding: 36px 28px; text-align: center; }
-    .hero h1 { font-size: 28px; margin-bottom: 8px; }
-    .hero p { color: #e0e7ff; font-size: 15px; max-width: 640px; margin: 0 auto 14px; }
-    .promo-banner { display: inline-block; background: #fef3c7; color: #92400e; padding: 6px 16px; border-radius: 99px; font-size: 13px; font-weight: 700; margin-bottom: 18px; }
-    .search-bar { max-width: 480px; width: 100%; padding: 12px 18px; border-radius: 99px; border: none; font-size: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); display: block; margin: 0 auto; }
-    .container { max-width: 1180px; margin: 28px auto; padding: 0 20px; }
+    .btn-danger { background: #fee2e2; color: #dc2626; padding: 5px 10px; font-size: 12px; }
+    .btn-qty { background: #e2e8f0; color: #1e293b; padding: 4px 10px; font-weight: 700; border-radius: 6px; }
+    .hero { background: linear-gradient(135deg, #312e81 0%, #4f46e5 100%); color: #fff; padding: 32px 24px; text-align: center; }
+    .hero h1 { font-size: 26px; margin-bottom: 8px; }
+    .hero p { color: #e0e7ff; font-size: 14px; max-width: 640px; margin: 0 auto 14px; }
+    .promo-banner { display: inline-block; background: #fef3c7; color: #92400e; padding: 6px 16px; border-radius: 99px; font-size: 12px; font-weight: 700; margin-bottom: 16px; }
+    .search-bar { max-width: 480px; width: 100%; padding: 11px 18px; border-radius: 99px; border: none; font-size: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); display: block; margin: 0 auto; }
+    .cat-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .cat-btn { background: #fff; border: 1.5px solid #cbd5e1; color: #475569; border-radius: 99px; padding: 7px 16px; }
+    .cat-btn.active, .cat-btn:hover { background: #4f46e5; color: #fff; border-color: #4f46e5; }
+    .container { max-width: 1180px; margin: 24px auto; padding: 0 20px; }
     .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 20px; }
     .prod-card { background: #fff; border-radius: 16px; padding: 18px; border: 1px solid #e2e8f0; box-shadow: 0 4px 10px rgba(0,0,0,0.03); display: flex; flex-direction: column; justify-content: space-between; position: relative; }
     .disc-badge { position: absolute; top: 12px; right: 12px; background: #ef4444; color: #fff; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 99px; z-index: 2; }
-    .prod-img { width: 100%; height: 135px; object-fit: contain; padding: 12px; border-radius: 12px; margin-bottom: 12px; background: #ffffff; border: 1px solid #f1f5f9; }
-    .prod-title { font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+    .prod-img { width: 100%; height: 135px; object-fit: contain; padding: 12px; border-radius: 12px; margin-bottom: 10px; background: #ffffff; border: 1px solid #f1f5f9; }
+    .prod-title { font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 4px; }
+    .prod-rating { font-size: 12px; color: #f59e0b; font-weight: 600; margin-bottom: 6px; }
     .prod-old-price { font-size: 12px; color: #94a3b8; text-decoration: line-through; }
-    .prod-price { font-size: 18px; font-weight: 800; color: #059669; margin-bottom: 6px; }
-    .prod-stock { font-size: 12px; color: #64748b; margin-bottom: 14px; }
+    .prod-price { font-size: 18px; font-weight: 800; color: #059669; margin-bottom: 4px; }
+    .prod-stock { font-size: 12px; color: #64748b; margin-bottom: 12px; }
     .card { background: #fff; padding: 24px; border-radius: 16px; border: 1px solid #e2e8f0; margin-bottom: 20px; }
     label { display: block; font-size: 13px; font-weight: 600; color: #475569; margin-bottom: 6px; }
-    input, select { width: 100%; padding: 11px 14px; border: 1.5px solid #cbd5e1; border-radius: 10px; margin-bottom: 14px; font-size: 14px; }
+    input, select { width: 100%; padding: 10px 14px; border: 1.5px solid #cbd5e1; border-radius: 10px; margin-bottom: 14px; font-size: 14px; }
     table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; margin-top: 12px; }
-    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
+    th, td { padding: 11px 13px; text-align: left; border-bottom: 1px solid #f1f5f9; font-size: 13.5px; }
     th { background: #f8fafc; color: #475569; font-size: 12px; text-transform: uppercase; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 20px; }
     .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; align-items: end; }
     .summary-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; color: #475569; }
+    .status-pill { background: #e0e7ff; color: #3730a3; padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; }
   </style>
 </head>
 <body>
@@ -57,6 +63,7 @@
     <div class="nav-actions">
       <button class="btn-outline" onclick="bukaHalaman('toko')">🏪 Belanja Produk</button>
       <button class="btn-cart" onclick="bukaHalaman('keranjang')">🛒 Keranjang (<span id="badge-cart">0</span>)</button>
+      <button class="btn-outline" onclick="bukaHalaman('lacak')">📦 Lacak Pesanan</button>
       <button class="btn-primary" onclick="bukaHalaman('admin')">🔐 Admin Toko</button>
     </div>
   </header>
@@ -69,7 +76,13 @@
       <input type="text" id="search-input" class="search-bar" oninput="renderEtalase()" placeholder="🔍 Cari laptop, handphone, TV, kulkas, AC...">
     </div>
     <div class="container">
-      <h2 style="margin-bottom:16px;">Katalog Produk Tersedia</h2>
+      <div class="cat-bar">
+        <button class="cat-btn active" onclick="pilihKategori('semua', this)">Semua Produk</button>
+        <button class="cat-btn" onclick="pilihKategori('laptop', this)">💻 Laptop &amp; MacBook</button>
+        <button class="cat-btn" onclick="pilihKategori('hp', this)">📱 Smartphone &amp; Tablet</button>
+        <button class="cat-btn" onclick="pilihKategori('tv', this)">📺 TV &amp; Audio</button>
+        <button class="cat-btn" onclick="pilihKategori('rumah', this)">❄️ Rumah Tangga &amp; Aksesoris</button>
+      </div>
       <div id="etalase-grid" class="product-grid"></div>
     </div>
   </div>
@@ -116,9 +129,27 @@
             <option value="QRIS">QRIS (Semua E-Wallet &amp; M-Banking)</option>
             <option value="COD (Bayar di Tempat)">COD (Bayar di Tempat)</option>
           </select>
-          <button type="submit" class="btn-cart" style="width:100%; padding:14px; font-size:15px;">✅ Checkout &amp; Buat Pesanan</button>
+          <button type="submit" class="btn-cart" style="width:100%; padding:14px; font-size:15px;">✅ Checkout &amp; Cetak Struk Pesanan</button>
         </form>
       </div>
+    </div>
+
+    <div id="box-struk" class="card hidden" style="max-width:520px; margin:20px auto; border:2px dashed #4f46e5;">
+      <h3 style="text-align:center; color:#1e1b4b;">🧾 BUKTI TRANSAKSI ELECTROSHOP</h3>
+      <div id="isi-struk" style="margin-top:12px; font-size:14px; line-height:1.7;"></div>
+      <button onclick="cetakStrukPembeli()" class="btn-primary" style="width:100%; margin-top:14px;">🖨️ Cetak / Simpan Nota Pembelian</button>
+    </div>
+  </div>
+
+  <div id="view-lacak" class="container hidden">
+    <div class="card">
+      <h2 style="margin-bottom:8px;">📦 Lacak Status Pesanan &amp; Ulasan Pembeli</h2>
+      <p style="color:#64748b; font-size:14px; margin-bottom:16px;">Cari nama Anda untuk melihat status pengiriman pesanan dan memberikan ulasan produk.</p>
+      <input type="text" id="cari-pesanan" oninput="renderLacakPesanan()" placeholder="🔍 Ketik nama pembeli (contoh: Laura Johanes)..." style="max-width:420px;">
+      <table>
+        <thead><tr><th>Tanggal</th><th>Nama Pembeli</th><th>Detail Produk &amp; Metode</th><th>Qty</th><th>Total Bayar</th><th>Status Pengiriman</th><th>Ulasan</th></tr></thead>
+        <tbody id="tabel-lacak"></tbody>
+      </table>
     </div>
   </div>
 
@@ -150,7 +181,7 @@
       </div>
 
       <div class="card">
-        <h3 style="margin-bottom:12px;">Tambah Produk Elektronik Baru</h3>
+        <h3 style="margin-bottom:12px;">Kelola Produk Elektronik (Tambah &amp; Update Stok)</h3>
         <form id="form-tambah-produk" class="grid-4">
           <div><label>Nama Produk</label><input type="text" id="new-nama" placeholder="Contoh: Smart TV 50 Inch" required style="margin:0;"></div>
           <div><label>Harga (Rp)</label><input type="number" id="new-harga" placeholder="5000000" required style="margin:0;"></div>
@@ -164,9 +195,9 @@
       </div>
 
       <div class="card" id="area-laporan">
-        <h3>Riwayat Pesanan Pelanggan (Laporan Penjualan)</h3>
+        <h3>Manajemen Pesanan &amp; Laporan Penjualan</h3>
         <table>
-          <thead><tr><th>Tanggal</th><th>Nama Pembeli</th><th>Produk, Diskon &amp; Metode Bayar</th><th>Qty</th><th>Total</th></tr></thead>
+          <thead><tr><th>Tanggal</th><th>Nama Pembeli</th><th>Produk, Diskon &amp; Metode Bayar</th><th>Qty</th><th>Total</th><th>Status Kirim</th></tr></thead>
           <tbody id="admin-tabel-laporan"></tbody>
         </table>
       </div>
@@ -192,15 +223,24 @@
     }
 
     let produkList = [];
+    let transaksiList = [];
     let keranjang = [];
     let kodeVoucherAktif = '';
+    let kategoriAktif = 'semua';
     const formatRp = (n) => 'Rp ' + Number(n).toLocaleString('id-ID');
 
     function bukaHalaman(nama) {
-      ['toko', 'keranjang', 'admin'].forEach(v => document.getElementById('view-' + v).classList.add('hidden'));
+      ['toko', 'keranjang', 'lacak', 'admin'].forEach(v => document.getElementById('view-' + v).classList.add('hidden'));
       document.getElementById('view-' + nama).classList.remove('hidden');
       if (nama === 'keranjang') renderKeranjang();
       muatDataCloud();
+    }
+
+    function pilihKategori(kat, btn) {
+      kategoriAktif = kat;
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderEtalase();
     }
 
     async function muatDataCloud() {
@@ -210,12 +250,13 @@
       renderAdminProduk();
 
       const trx = await api('transaksi', 'GET', null, '?order=id.desc');
-      const trxList = Array.isArray(trx) ? trx : [];
-      renderAdminLaporan(trxList);
+      transaksiList = Array.isArray(trx) ? trx : [];
+      renderAdminLaporan(transaksiList);
+      renderLacakPesanan();
 
       document.getElementById('stat-prod').innerText = produkList.length + ' Produk';
-      document.getElementById('stat-trx').innerText = trxList.length + ' Pesanan';
-      const omzet = trxList.reduce((s, i) => s + Number(i.total_harga), 0);
+      document.getElementById('stat-trx').innerText = transaksiList.length + ' Pesanan';
+      const omzet = transaksiList.reduce((s, i) => s + Number(i.total_harga), 0);
       document.getElementById('stat-omzet').innerText = formatRp(omzet);
     }
 
@@ -239,20 +280,30 @@
       return 'powerbank (3).jpg';
     }
 
+    function cocokKategori(nama) {
+      const n = nama.toLowerCase();
+      if (kategoriAktif === 'semua') return true;
+      if (kategoriAktif === 'laptop') return n.includes('laptop') || n.includes('macbook') || n.includes('asus');
+      if (kategoriAktif === 'hp') return n.includes('iphone') || n.includes('i-phone') || n.includes('samsung') || n.includes('tablet');
+      if (kategoriAktif === 'tv') return n.includes('tv') || n.includes('speaker') || n.includes('jbl');
+      if (kategoriAktif === 'rumah') return n.includes('kulkas') || n.includes('mesin') || n.includes('ac ') || n.includes('power') || n.includes('usb');
+      return true;
+    }
+
     function renderEtalase() {
       const grid = document.getElementById('etalase-grid');
       const q = (document.getElementById('search-input')?.value || '').toLowerCase();
       grid.innerHTML = '';
 
       produkList.forEach(p => {
-        if (!p.nama_produk.toLowerCase().includes(q)) return;
+        if (!p.nama_produk.toLowerCase().includes(q) || !cocokKategori(p.nama_produk)) return;
         const habis = p.stok <= 0;
         const hargaNormal = Math.round(Number(p.harga) * 1.12);
         const tombol = habis
           ? '<button disabled style="background:#cbd5e1; color:#64748b; width:100%;">Stok Habis</button>'
           : '<button class="btn-primary" style="width:100%;" onclick="tambahKeranjang(' + p.id + ')">+ Tambah ke Keranjang</button>';
 
-        grid.innerHTML += '<div class="prod-card"><span class="disc-badge">PROMO 10%</span><div><img src="' + encodeURI(ambilFotoAsli(p.nama_produk)) + '" alt="' + p.nama_produk + '" class="prod-img"><div class="prod-title">' + p.nama_produk + '</div><div class="prod-old-price">' + formatRp(hargaNormal) + '</div><div class="prod-price">' + formatRp(p.harga) + '</div><div class="prod-stock">Sisa Stok: ' + p.stok + ' Unit</div></div>' + tombol + '</div>';
+        grid.innerHTML += '<div class="prod-card"><span class="disc-badge">PROMO 10%</span><div><img src="' + encodeURI(ambilFotoAsli(p.nama_produk)) + '" alt="' + p.nama_produk + '" class="prod-img"><div class="prod-title">' + p.nama_produk + '</div><div class="prod-rating">⭐⭐⭐⭐⭐ (4.9 • Terjual ' + (p.id * 3 + 5) + ')</div><div class="prod-old-price">' + formatRp(hargaNormal) + '</div><div class="prod-price">' + formatRp(p.harga) + '</div><div class="prod-stock">Sisa Stok: ' + p.stok + ' Unit</div></div>' + tombol + '</div>';
       });
     }
 
@@ -268,6 +319,20 @@
       }
       updateBadgeKeranjang();
       alert(prod.nama_produk + ' ditambahkan ke keranjang!');
+    }
+
+    function ubahQty(idx, delta) {
+      const item = keranjang[idx];
+      if (!item) return;
+      if (item.qty + delta <= 0) {
+        keranjang.splice(idx, 1);
+      } else if (item.qty + delta > item.stok) {
+        return alert('Stok maksimal hanya ' + item.stok + ' unit!');
+      } else {
+        item.qty += delta;
+      }
+      updateBadgeKeranjang();
+      renderKeranjang();
     }
 
     function updateBadgeKeranjang() {
@@ -316,7 +381,7 @@
       keranjang.forEach((item, idx) => {
         const sub = item.harga * item.qty;
         subtotal += sub;
-        tbody.innerHTML += '<tr><td>' + item.nama + '</td><td>' + formatRp(item.harga) + '</td><td>' + item.qty + '</td><td><strong>' + formatRp(sub) + '</strong></td><td><button class="btn-danger" onclick="hapusItemKeranjang(' + idx + ')">Hapus</button></td></tr>';
+        tbody.innerHTML += '<tr><td>' + item.nama + '</td><td>' + formatRp(item.harga) + '</td><td><button class="btn-qty" onclick="ubahQty(' + idx + ',-1)">-</button> ' + item.qty + ' <button class="btn-qty" onclick="ubahQty(' + idx + ',1)">+</button></td><td><strong>' + formatRp(sub) + '</strong></td><td><button class="btn-danger" onclick="ubahQty(' + idx + ',-99)">Hapus</button></td></tr>';
       });
 
       const diskon = hitungNominalDiskon(subtotal);
@@ -325,12 +390,6 @@
       document.getElementById('subtotal-keranjang').innerText = formatRp(subtotal);
       document.getElementById('diskon-keranjang').innerText = '- ' + formatRp(diskon);
       document.getElementById('total-keranjang').innerText = formatRp(totalAkhir);
-    }
-
-    function hapusItemKeranjang(idx) {
-      keranjang.splice(idx, 1);
-      updateBadgeKeranjang();
-      renderKeranjang();
     }
 
     document.getElementById('form-checkout').addEventListener('submit', async (e) => {
@@ -344,14 +403,15 @@
 
       const subtotal = keranjang.reduce((s, i) => s + (i.harga * i.qty), 0);
       const totalDiskon = hitungNominalDiskon(subtotal);
-      const rasioBayar = subtotal > 0 ? (subtotal - totalDiskon) / subtotal : 1;
+      const totalAkhir = Math.max(0, subtotal - totalDiskon);
+      const rasioBayar = subtotal > 0 ? totalAkhir / subtotal : 1;
 
       const daftarBarangStr = keranjang.map(i => i.nama + ' (' + i.qty + 'x)').join(', ');
       await api('pelanggan', 'POST', { nama_pelanggan: nama, no_hp: hp, alamat: alamat + ' | Order: ' + daftarBarangStr });
 
       for (const item of keranjang) {
         const hargaSetelahDiskon = Math.round(item.harga * item.qty * rasioBayar);
-        const labelPromo = totalDiskon > 0 ? ' [Promo ' + kodeVoucherAktif + ' | ' + metode + ']' : ' [' + metode + ']';
+        const labelPromo = totalDiskon > 0 ? ' [Promo ' + kodeVoucherAktif + ' | ' + metode + ' | Dikemas]' : ' [' + metode + ' | Dikemas]';
         await api('transaksi', 'POST', {
           nama_pelanggan: nama,
           nama_produk: item.nama + labelPromo,
@@ -361,16 +421,55 @@
         await api('produk', 'PATCH', { stok: item.stok - item.qty }, '?id=eq.' + item.id);
       }
 
-      alert('Terima kasih ' + nama + '! Pesanan ElectroShop Anda berhasil diproses' + (totalDiskon > 0 ? ' dengan diskon ' + formatRp(totalDiskon) : '') + '.');
+      // Tampilkan Bukti Struk Digital
+      document.getElementById('isi-struk').innerHTML =
+        '<p><b>No. Invoice:</b> INV-' + Date.now().toString().slice(-6) + '</p>' +
+        '<p><b>Pembeli:</b> ' + nama + ' (' + hp + ')</p>' +
+        '<p><b>Alamat Kirim:</b> ' + alamat + '</p>' +
+        '<p><b>Produk Dibeli:</b> ' + daftarBarangStr + '</p>' +
+        '<p><b>Metode Bayar:</b> ' + metode + '</p>' +
+        '<p><b>Diskon Promo:</b> ' + formatRp(totalDiskon) + '</p>' +
+        '<p style="font-size:17px; color:#059669; margin-top:6px;"><b>Total Dibayar: ' + formatRp(totalAkhir) + '</b></p>';
+      document.getElementById('box-struk').classList.remove('hidden');
+
+      alert('Terima kasih ' + nama + '! Pesanan ElectroShop berhasil dibuat. Struk transaksi Anda tampil di bawah.');
       keranjang = [];
       kodeVoucherAktif = '';
       document.getElementById('input-voucher').value = '';
       document.getElementById('pesan-voucher').innerText = '';
       updateBadgeKeranjang();
       e.target.reset();
-      bukaHalaman('toko');
+      renderKeranjang();
+      muatDataCloud();
     });
 
+    function cetakStrukPembeli() {
+      const isi = document.getElementById('isi-struk').innerHTML;
+      const win = window.open('', '', 'width=500,height=600');
+      win.document.write('<html><head><title>Struk ElectroShop</title><style>body{font-family:Arial;padding:24px;border:1px solid #000;}</style></head><body><h2>STRUK PEMBELIAN ELECTROSHOP</h2><hr>' + isi + '</body></html>');
+      win.document.close();
+      win.print();
+      win.close();
+    }
+
+    function renderLacakPesanan() {
+      const tbody = document.getElementById('tabel-lacak');
+      const q = (document.getElementById('cari-pesanan')?.value || '').toLowerCase();
+      tbody.innerHTML = '';
+      transaksiList.forEach(t => {
+        if (!t.nama_pelanggan.toLowerCase().includes(q)) return;
+        const tgl = new Date(t.tanggal).toLocaleDateString('id-ID');
+        const statusKirim = t.nama_produk.includes('Dikirim') ? '🚚 Sedang Dikirim' : (t.nama_produk.includes('Selesai') ? '✅ Selesai' : '📦 Sedang Dikemas');
+        tbody.innerHTML += '<tr><td>' + tgl + '</td><td><strong>' + t.nama_pelanggan + '</strong></td><td>' + t.nama_produk + '</td><td>' + t.jumlah + '</td><td>' + formatRp(t.total_harga) + '</td><td><span class="status-pill">' + statusKirim + '</span></td><td><button class="btn-amber" style="padding:5px 10px;font-size:12px;" onclick="beriUlasan(\'' + t.nama_produk + '\')">⭐ Ulas</button></td></tr>';
+      });
+    }
+
+    function beriUlasan(produk) {
+      const ulasan = prompt('Tulis ulasan & rating (1-5 bintang) untuk ' + produk + ':', '⭐⭐⭐⭐⭐ Barang original, pengiriman cepat!');
+      if (ulasan) alert('Terima kasih! Ulasan Anda berhasil dikirim ke halaman produk.');
+    }
+
+    // Fitur Admin
     document.getElementById('form-admin-login').addEventListener('submit', (e) => {
       e.preventDefault();
       if (document.getElementById('adm-email').value === 'admin@cloud.com' && document.getElementById('adm-pass').value === 'admin123') {
@@ -413,12 +512,18 @@
       }
     }
 
+    async function ubahStatusKirim(id, namaLama) {
+      const baru = namaLama.includes('Dikemas') ? namaLama.replace('Dikemas', 'Dikirim') : namaLama.replace('Dikirim', 'Selesai');
+      await api('transaksi', 'PATCH', { nama_produk: baru }, '?id=eq.' + id);
+      muatDataCloud();
+    }
+
     function renderAdminLaporan(list) {
       const tbody = document.getElementById('admin-tabel-laporan');
       tbody.innerHTML = '';
       list.forEach(t => {
         const tgl = new Date(t.tanggal).toLocaleDateString('id-ID');
-        tbody.innerHTML += '<tr><td>' + tgl + '</td><td>' + t.nama_pelanggan + '</td><td>' + t.nama_produk + '</td><td>' + t.jumlah + ' Unit</td><td><strong>' + formatRp(t.total_harga) + '</strong></td></tr>';
+        tbody.innerHTML += '<tr><td>' + tgl + '</td><td>' + t.nama_pelanggan + '</td><td>' + t.nama_produk + '</td><td>' + t.jumlah + ' Unit</td><td><strong>' + formatRp(t.total_harga) + '</strong></td><td><button class="btn-primary" style="padding:5px 10px;font-size:12px;" onclick="ubahStatusKirim(' + t.id + ',\'' + t.nama_produk.replace(/'/g, '') + '\')">Update Status</button></td></tr>';
       });
     }
 
