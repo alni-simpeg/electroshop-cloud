@@ -421,7 +421,6 @@
         await api('produk', 'PATCH', { stok: item.stok - item.qty }, '?id=eq.' + item.id);
       }
 
-      // Tampilkan Bukti Struk Digital
       document.getElementById('isi-struk').innerHTML =
         '<p><b>No. Invoice:</b> INV-' + Date.now().toString().slice(-6) + '</p>' +
         '<p><b>Pembeli:</b> ' + nama + ' (' + hp + ')</p>' +
@@ -460,7 +459,7 @@
         if (!t.nama_pelanggan.toLowerCase().includes(q)) return;
         const tgl = new Date(t.tanggal).toLocaleDateString('id-ID');
         const statusKirim = t.nama_produk.includes('Dikirim') ? '🚚 Sedang Dikirim' : (t.nama_produk.includes('Selesai') ? '✅ Selesai' : '📦 Sedang Dikemas');
-        tbody.innerHTML += '<tr><td>' + tgl + '</td><td><strong>' + t.nama_pelanggan + '</strong></td><td>' + t.nama_produk + '</td><td>' + t.jumlah + '</td><td>' + formatRp(t.total_harga) + '</td><td><span class="status-pill">' + statusKirim + '</span></td><td><button class="btn-amber" style="padding:5px 10px;font-size:12px;" onclick="beriUlasan(\'' + t.nama_produk + '\')">⭐ Ulas</button></td></tr>';
+        tbody.innerHTML += '<tr><td>' + tgl + '</td><td><strong>' + t.nama_pelanggan + '</strong></td><td>' + t.nama_produk + '</td><td>' + t.jumlah + '</td><td>' + formatRp(t.total_harga) + '</td><td><span class="status-pill">' + statusKirim + '</span></td><td><button class="btn-amber" style="padding:5px 10px;font-size:12px;" onclick="beriUlasan(\'' + t.nama_produk.replace(/'/g, '') + '\')">⭐ Ulas</button></td></tr>';
       });
     }
 
@@ -469,7 +468,6 @@
       if (ulasan) alert('Terima kasih! Ulasan Anda berhasil dikirim ke halaman produk.');
     }
 
-    // Fitur Admin
     document.getElementById('form-admin-login').addEventListener('submit', (e) => {
       e.preventDefault();
       if (document.getElementById('adm-email').value === 'admin@cloud.com' && document.getElementById('adm-pass').value === 'admin123') {
@@ -513,8 +511,25 @@
     }
 
     async function ubahStatusKirim(id, namaLama) {
-      const baru = namaLama.includes('Dikemas') ? namaLama.replace('Dikemas', 'Dikirim') : namaLama.replace('Dikirim', 'Selesai');
+      let baru = namaLama;
+      let statusTeks = '';
+
+      if (namaLama.includes('Dikemas')) {
+        baru = namaLama.replace('Dikemas', 'Dikirim');
+        statusTeks = 'Sedang Dikirim';
+      } else if (namaLama.includes('Dikirim')) {
+        baru = namaLama.replace('Dikirim', 'Selesai');
+        statusTeks = 'Selesai (Diterima Pembeli)';
+      } else if (namaLama.includes('Selesai')) {
+        baru = namaLama.replace('Selesai', 'Dikemas');
+        statusTeks = 'Sedang Dikemas';
+      } else {
+        baru = namaLama.replace(']', ' | Dikirim]');
+        statusTeks = 'Sedang Dikirim';
+      }
+
       await api('transaksi', 'PATCH', { nama_produk: baru }, '?id=eq.' + id);
+      alert('✅ Status pengiriman berhasil diperbarui menjadi: ' + statusTeks);
       muatDataCloud();
     }
 
