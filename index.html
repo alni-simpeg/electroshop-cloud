@@ -50,7 +50,7 @@
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 20px; }
     .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; align-items: end; }
     .summary-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; color: #475569; }
-    .status-pill { background: #e0e7ff; color: #3730a3; padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; }
+    .status-pill { background: #e0e7ff; color: #3730a3; padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; display: inline-block; }
   </style>
 </head>
 <body>
@@ -115,26 +115,46 @@
       </div>
 
       <div class="card">
-        <h3 style="margin-bottom:14px;">Data Pengiriman &amp; Pembayaran</h3>
+        <h3 style="margin-bottom:14px;">Data Pengiriman &amp; Penerima</h3>
         <form id="form-checkout">
-          <label>Nama Lengkap Pembeli</label>
-          <input type="text" id="chk-nama" placeholder="Masukkan nama Anda" required>
-          <label>Nomor HP / WhatsApp</label>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div>
+              <label>Nama Pembeli (Pemesan)</label>
+              <input type="text" id="chk-nama" placeholder="Nama pemesan" required>
+            </div>
+            <div>
+              <label>Nama Penerima Paket</label>
+              <input type="text" id="chk-penerima" placeholder="Nama penerima di lokasi" required>
+            </div>
+          </div>
+          <label>Nomor HP / WhatsApp Penerima</label>
           <input type="text" id="chk-hp" placeholder="0812..." required>
           <label>Alamat Lengkap Pengiriman</label>
           <input type="text" id="chk-alamat" placeholder="Nama jalan, kelurahan, kota" required>
-          <label>Metode Pembayaran</label>
-          <select id="chk-metode">
-            <option value="Transfer Bank">Transfer Bank (BCA / BRI / Mandiri)</option>
-            <option value="QRIS">QRIS (Semua E-Wallet &amp; M-Banking)</option>
-            <option value="COD (Bayar di Tempat)">COD (Bayar di Tempat)</option>
-          </select>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div>
+              <label>Waktu / Layanan Pengiriman</label>
+              <select id="chk-waktu">
+                <option value="Same Day (Hari Ini, 3-6 Jam)">Same Day (Hari Ini, 3–6 Jam)</option>
+                <option value="Express (Besok Sampai, 1 Hari)">Express (Besok Sampai, 1 Hari)</option>
+                <option value="Reguler (Estimasi 2-3 Hari)">Reguler (Estimasi 2–3 Hari)</option>
+              </select>
+            </div>
+            <div>
+              <label>Metode Pembayaran</label>
+              <select id="chk-metode">
+                <option value="Transfer Bank">Transfer Bank (BCA / BRI / Mandiri)</option>
+                <option value="QRIS">QRIS (Semua E-Wallet)</option>
+                <option value="COD (Bayar di Tempat)">COD (Bayar di Tempat)</option>
+              </select>
+            </div>
+          </div>
           <button type="submit" class="btn-cart" style="width:100%; padding:14px; font-size:15px;">✅ Checkout &amp; Cetak Struk Pesanan</button>
         </form>
       </div>
     </div>
 
-    <div id="box-struk" class="card hidden" style="max-width:520px; margin:20px auto; border:2px dashed #4f46e5;">
+    <div id="box-struk" class="card hidden" style="max-width:540px; margin:20px auto; border:2px dashed #4f46e5;">
       <h3 style="text-align:center; color:#1e1b4b;">🧾 BUKTI TRANSAKSI ELECTROSHOP</h3>
       <div id="isi-struk" style="margin-top:12px; font-size:14px; line-height:1.7;"></div>
       <button onclick="cetakStrukPembeli()" class="btn-primary" style="width:100%; margin-top:14px;">🖨️ Cetak / Simpan Nota Pembelian</button>
@@ -144,10 +164,10 @@
   <div id="view-lacak" class="container hidden">
     <div class="card">
       <h2 style="margin-bottom:8px;">📦 Lacak Status Pesanan &amp; Ulasan Pembeli</h2>
-      <p style="color:#64748b; font-size:14px; margin-bottom:16px;">Cari nama Anda untuk melihat status pengiriman pesanan dan memberikan ulasan produk.</p>
-      <input type="text" id="cari-pesanan" oninput="renderLacakPesanan()" placeholder="🔍 Ketik nama pembeli (contoh: Laura Johanes)..." style="max-width:420px;">
+      <p style="color:#64748b; font-size:14px; margin-bottom:16px;">Cari nama pembeli atau penerima untuk melihat estimasi waktu pengiriman dan status paket.</p>
+      <input type="text" id="cari-pesanan" oninput="renderLacakPesanan()" placeholder="🔍 Ketik nama pembeli atau penerima..." style="max-width:420px;">
       <table>
-        <thead><tr><th>Tanggal</th><th>Nama Pembeli</th><th>Detail Produk &amp; Metode</th><th>Qty</th><th>Total Bayar</th><th>Status Pengiriman</th><th>Ulasan</th></tr></thead>
+        <thead><tr><th>Tanggal</th><th>Pembeli &amp; Penerima</th><th>Detail Produk, Waktu Kirim &amp; Bayar</th><th>Qty</th><th>Total Bayar</th><th>Status</th><th>Ulasan</th></tr></thead>
         <tbody id="tabel-lacak"></tbody>
       </table>
     </div>
@@ -197,7 +217,7 @@
       <div class="card" id="area-laporan">
         <h3>Manajemen Pesanan &amp; Laporan Penjualan</h3>
         <table>
-          <thead><tr><th>Tanggal</th><th>Nama Pembeli</th><th>Produk, Diskon &amp; Metode Bayar</th><th>Qty</th><th>Total</th><th>Status Kirim</th></tr></thead>
+          <thead><tr><th>Tanggal</th><th>Pembeli &amp; Penerima</th><th>Produk, Waktu Pengiriman &amp; Metode Bayar</th><th>Qty</th><th>Total</th><th>Status Kirim</th></tr></thead>
           <tbody id="admin-tabel-laporan"></tbody>
         </table>
       </div>
@@ -397,8 +417,10 @@
       if (keranjang.length === 0) return alert('Keranjang masih kosong! Silakan pilih produk terlebih dahulu.');
 
       const nama = document.getElementById('chk-nama').value;
+      const penerima = document.getElementById('chk-penerima').value;
       const hp = document.getElementById('chk-hp').value;
       const alamat = document.getElementById('chk-alamat').value;
+      const waktuKirim = document.getElementById('chk-waktu').value;
       const metode = document.getElementById('chk-metode').value;
 
       const subtotal = keranjang.reduce((s, i) => s + (i.harga * i.qty), 0);
@@ -406,14 +428,17 @@
       const totalAkhir = Math.max(0, subtotal - totalDiskon);
       const rasioBayar = subtotal > 0 ? totalAkhir / subtotal : 1;
 
+      const infoPembeliPenerima = nama + ' (Penerima: ' + penerima + ')';
       const daftarBarangStr = keranjang.map(i => i.nama + ' (' + i.qty + 'x)').join(', ');
-      await api('pelanggan', 'POST', { nama_pelanggan: nama, no_hp: hp, alamat: alamat + ' | Order: ' + daftarBarangStr });
+      await api('pelanggan', 'POST', { nama_pelanggan: infoPembeliPenerima, no_hp: hp, alamat: alamat + ' | Kirim: ' + waktuKirim + ' | Order: ' + daftarBarangStr });
 
       for (const item of keranjang) {
         const hargaSetelahDiskon = Math.round(item.harga * item.qty * rasioBayar);
-        const labelPromo = totalDiskon > 0 ? ' [Promo ' + kodeVoucherAktif + ' | ' + metode + ' | Dikemas]' : ' [' + metode + ' | Dikemas]';
+        const labelPromo = totalDiskon > 0
+          ? ' [Promo ' + kodeVoucherAktif + ' | ' + waktuKirim + ' | ' + metode + ' | Dikemas]'
+          : ' [' + waktuKirim + ' | ' + metode + ' | Dikemas]';
         await api('transaksi', 'POST', {
-          nama_pelanggan: nama,
+          nama_pelanggan: infoPembeliPenerima,
           nama_produk: item.nama + labelPromo,
           jumlah: item.qty,
           total_harga: hargaSetelahDiskon
@@ -423,15 +448,17 @@
 
       document.getElementById('isi-struk').innerHTML =
         '<p><b>No. Invoice:</b> INV-' + Date.now().toString().slice(-6) + '</p>' +
-        '<p><b>Pembeli:</b> ' + nama + ' (' + hp + ')</p>' +
-        '<p><b>Alamat Kirim:</b> ' + alamat + '</p>' +
+        '<p><b>Nama Pembeli:</b> ' + nama + '</p>' +
+        '<p><b>Nama Penerima:</b> ' + penerima + ' (' + hp + ')</p>' +
+        '<p><b>Alamat Tujuan:</b> ' + alamat + '</p>' +
+        '<p><b>Waktu Pengiriman:</b> ' + waktuKirim + '</p>' +
         '<p><b>Produk Dibeli:</b> ' + daftarBarangStr + '</p>' +
         '<p><b>Metode Bayar:</b> ' + metode + '</p>' +
         '<p><b>Diskon Promo:</b> ' + formatRp(totalDiskon) + '</p>' +
         '<p style="font-size:17px; color:#059669; margin-top:6px;"><b>Total Dibayar: ' + formatRp(totalAkhir) + '</b></p>';
       document.getElementById('box-struk').classList.remove('hidden');
 
-      alert('Terima kasih ' + nama + '! Pesanan ElectroShop berhasil dibuat. Struk transaksi Anda tampil di bawah.');
+      alert('Terima kasih ' + nama + '! Pesanan untuk penerima ' + penerima + ' berhasil dibuat.');
       keranjang = [];
       kodeVoucherAktif = '';
       document.getElementById('input-voucher').value = '';
@@ -444,7 +471,7 @@
 
     function cetakStrukPembeli() {
       const isi = document.getElementById('isi-struk').innerHTML;
-      const win = window.open('', '', 'width=500,height=600');
+      const win = window.open('', '', 'width=500,height=620');
       win.document.write('<html><head><title>Struk ElectroShop</title><style>body{font-family:Arial;padding:24px;border:1px solid #000;}</style></head><body><h2>STRUK PEMBELIAN ELECTROSHOP</h2><hr>' + isi + '</body></html>');
       win.document.close();
       win.print();
@@ -464,7 +491,7 @@
     }
 
     function beriUlasan(produk) {
-      const ulasan = prompt('Tulis ulasan & rating (1-5 bintang) untuk ' + produk + ':', '⭐⭐⭐⭐⭐ Barang original, pengiriman cepat!');
+      const ulasan = prompt('Tulis ulasan & rating (1-5 bintang) untuk ' + produk + ':', '⭐⭐⭐⭐⭐ Barang original, pengiriman tepat waktu!');
       if (ulasan) alert('Terima kasih! Ulasan Anda berhasil dikirim ke halaman produk.');
     }
 
