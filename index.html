@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ElectroShop - Toko Online Elektronik & Promo Cloud</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; margin: 0; padding: 0; }
+    body { background: #f8fafc; color: #1e293b; }
+    .hidden { display: none !important; }
+    .navbar { background: #1e1b4b; color: #fff; padding: 16px 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+    .logo { font-size: 22px; font-weight: 800; color: #a5b4fc; letter-spacing: 0.5px; }
+    .logo span { font-size: 12px; font-weight: 400; color: #c7d2fe; display: block; }
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+    button { cursor: pointer; border: none; border-radius: 10px; padding: 10px 16px; font-weight: 600; font-size: 14px; transition: 0.2s; }
+    .btn-primary { background: #4f46e5; color: #fff; }
+    .btn-primary:hover { background: #4338ca; }
+    .btn-cart { background: #059669; color: #fff; }
+    .btn-cart:hover { background: #047857; }
+    .btn-amber { background: #d97706; color: #fff; }
+    .btn-amber:hover { background: #b45309; }
+    .btn-outline { background: transparent; border: 1.5px solid #818cf8; color: #e0e7ff; }
+    .btn-outline:hover { background: #312e81; }
+    .btn-danger { background: #fee2e2; color: #dc2626; padding: 6px 12px; font-size: 12px; }
+    .hero { background: linear-gradient(135deg, #312e81 0%, #4f46e5 100%); color: #fff; padding: 36px 28px; text-align: center; }
+    .hero h1 { font-size: 28px; margin-bottom: 8px; }
+    .hero p { color: #e0e7ff; font-size: 15px; max-width: 640px; margin: 0 auto 14px; }
+    .promo-banner { display: inline-block; background: #fef3c7; color: #92400e; padding: 6px 16px; border-radius: 99px; font-size: 13px; font-weight: 700; margin-bottom: 18px; }
+    .search-bar { max-width: 480px; width: 100%; padding: 12px 18px; border-radius: 99px; border: none; font-size: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); display: block; margin: 0 auto; }
+    .container { max-width: 1180px; margin: 28px auto; padding: 0 20px; }
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 20px; }
+    .prod-card { background: #fff; border-radius: 16px; padding: 20px; border: 1px solid #e2e8f0; box-shadow: 0 4px 10px rgba(0,0,0,0.03); display: flex; flex-direction: column; justify-content: space-between; position: relative; }
+    .disc-badge { position: absolute; top: 14px; right: 14px; background: #ef4444; color: #fff; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 99px; z-index: 2; }
+    .prod-img { width: 100%; height: 175px; object-fit: cover; border-radius: 12px; margin-bottom: 14px; background: #f1f5f9; }
+    .prod-title { font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+    .prod-old-price { font-size: 12px; color: #94a3b8; text-decoration: line-through; }
+    .prod-price { font-size: 18px; font-weight: 800; color: #059669; margin-bottom: 6px; }
+    .prod-stock { font-size: 12px; color: #64748b; margin-bottom: 14px; }
+    .card { background: #fff; padding: 24px; border-radius: 16px; border: 1px solid #e2e8f0; margin-bottom: 20px; }
+    label { display: block; font-size: 13px; font-weight: 600; color: #475569; margin-bottom: 6px; }
+    input, select { width: 100%; padding: 11px 14px; border: 1.5px solid #cbd5e1; border-radius: 10px; margin-bottom: 14px; font-size: 14px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; margin-top: 12px; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
+    th { background: #f8fafc; color: #475569; font-size: 12px; text-transform: uppercase; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; align-items: end; }
+    .summary-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; color: #475569; }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">
+      ElectroShop
+      <span>E-Commerce Toko Elektronik Berbasis Cloud</span>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-outline" onclick="bukaHalaman('toko')">🏪 Belanja Produk</button>
+      <button class="btn-cart" onclick="bukaHalaman('keranjang')">🛒 Keranjang (<span id="badge-cart">0</span>)</button>
+      <button class="btn-primary" onclick="bukaHalaman('admin')">🔐 Admin Toko</button>
+    </div>
+  </header>
+
+  <div id="view-toko">
+    <div class="hero">
+      <h1>Belanja Elektronik Resmi &amp; Bergaransi di ElectroShop</h1>
+      <p>Pilih gadget, laptop, dan peralatan elektronik rumah tangga favorit Anda secara online dengan stok real-time.</p>
+      <div class="promo-banner">🎉 PROMO SPESIAL: Gunakan kode <b>ELECTRO10</b> (Diskon 10%) atau <b>HEMAT500</b> (Potongan Rp 500.000)</div>
+      <input type="text" id="search-input" class="search-bar" oninput="renderEtalase()" placeholder="🔍 Cari laptop, handphone, TV, kulkas, AC...">
+    </div>
+    <div class="container">
+      <h2 style="margin-bottom:16px;">Katalog Produk Tersedia</h2>
+      <div id="etalase-grid" class="product-grid"></div>
+    </div>
+  </div>
+  <div id="view-keranjang" class="container hidden">
+    <h2 style="margin-bottom:16px;">🛒 Keranjang Belanja &amp; Checkout</h2>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px;">
+      <div class="card">
+        <h3>Daftar Barang di Keranjang</h3>
+        <table>
+          <thead><tr><th>Produk</th><th>Harga</th><th>Qty</th><th>Subtotal</th><th>Aksi</th></tr></thead>
+          <tbody id="tabel-keranjang"></tbody>
+        </table>
+
+        <div style="margin-top:20px; padding-top:16px; border-top:1px dashed #cbd5e1;">
+          <label>Punya Kode Promo / Voucher Diskon?</label>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="input-voucher" placeholder="Ketik ELECTRO10 atau HEMAT500" style="margin:0; text-transform:uppercase;">
+            <button type="button" class="btn-amber" onclick="terapkanDiskon()">Pakai Diskon</button>
+          </div>
+          <p id="pesan-voucher" style="font-size:12px; color:#059669; margin-top:6px; font-weight:600;"></p>
+        </div>
+
+        <div style="margin-top:16px; background:#f8fafc; padding:16px; border-radius:12px;">
+          <div class="summary-row"><span>Subtotal Belanja:</span><span id="subtotal-keranjang">Rp 0</span></div>
+          <div class="summary-row" style="color:#dc2626; font-weight:600;"><span>Potongan Diskon:</span><span id="diskon-keranjang">- Rp 0</span></div>
+          <div style="display:flex; justify-content:space-between; margin-top:10px; padding-top:10px; border-top:1px solid #e2e8f0; font-size:19px; font-weight:800; color:#059669;">
+            <span>Total Akhir:</span><span id="total-keranjang">Rp 0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:14px;">Data Pengiriman &amp; Pembayaran</h3>
+        <form id="form-checkout">
+          <label>Nama Lengkap Pembeli</label>
+          <input type="text" id="chk-nama" placeholder="Masukkan nama Anda" required>
+          <label>Nomor HP / WhatsApp</label>
+          <input type="text" id="chk-hp" placeholder="0812..." required>
+          <label>Alamat Lengkap Pengiriman</label>
+          <input type="text" id="chk-alamat" placeholder="Nama jalan, kelurahan, kota" required>
+          <label>Metode Pembayaran</label>
+          <select id="chk-metode">
+            <option value="Transfer Bank">Transfer Bank (BCA / BRI / Mandiri)</option>
+            <option value="QRIS">QRIS (Semua E-Wallet &amp; M-Banking)</option>
+            <option value="COD (Bayar di Tempat)">COD (Bayar di Tempat)</option>
+          </select>
+          <button type="submit" class="btn-cart" style="width:100%; padding:14px; font-size:15px;">✅ Checkout &amp; Buat Pesanan</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="view-admin" class="container hidden">
+    <div id="admin-login-box" class="card" style="max-width:400px; margin:40px auto;">
+      <h2 style="text-align:center; color:#4338ca; margin-bottom:16px;">Login Admin ElectroShop</h2>
+      <form id="form-admin-login">
+        <label>Email Admin</label>
+        <input type="email" id="adm-email" value="admin@cloud.com" required>
+        <label>Password</label>
+        <input type="password" id="adm-pass" value="admin123" required>
+        <button type="submit" class="btn-primary" style="width:100%;">Masuk Dashboard Admin</button>
+      </form>
+    </div>
+
+    <div id="admin-panel" class="hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:10px;">
+        <h2>Dashboard Pengelola ElectroShop</h2>
+        <div style="display:flex; gap:10px;">
+          <button onclick="cetakLaporan()" style="background:#1e1b4b; color:#fff;">🖨️ Cetak Laporan Penjualan</button>
+          <button onclick="logoutAdmin()" class="btn-danger" style="padding:10px 16px; font-size:14px;">Keluar Admin</button>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card"><p style="color:#64748b; font-size:13px;">TOTAL PRODUK KATALOG</p><h2 id="stat-prod" style="margin-top:6px;">0</h2></div>
+        <div class="card"><p style="color:#64748b; font-size:13px;">TOTAL PESANAN MASUK</p><h2 id="stat-trx" style="margin-top:6px;">0</h2></div>
+        <div class="card"><p style="color:#64748b; font-size:13px;">TOTAL OMZET E-COMMERCE</p><h2 id="stat-omzet" style="margin-top:6px; color:#059669;">Rp 0</h2></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:12px;">Tambah Produk Elektronik Baru</h3>
+        <form id="form-tambah-produk" class="grid-4">
+          <div><label>Nama Produk</label><input type="text" id="new-nama" placeholder="Contoh: Smart TV 50 Inch" required style="margin:0;"></div>
+          <div><label>Harga (Rp)</label><input type="number" id="new-harga" placeholder="5000000" required style="margin:0;"></div>
+          <div><label>Stok</label><input type="number" id="new-stok" placeholder="5" required style="margin:0;"></div>
+          <button type="submit" class="btn-primary">+ Tambah Produk</button>
+        </form>
+        <table>
+          <thead><tr><th>Nama Produk</th><th>Harga</th><th>Stok</th><th>Aksi</th></tr></thead>
+          <tbody id="admin-tabel-produk"></tbody>
+        </table>
+      </div>
+
+      <div class="card" id="area-laporan">
+        <h3>Riwayat Pesanan Pelanggan (Laporan Penjualan)</h3>
+        <table>
+          <thead><tr><th>Tanggal</th><th>Nama Pembeli</th><th>Produk, Diskon &amp; Metode Bayar</th><th>Qty</th><th>Total</th></tr></thead>
+          <tbody id="admin-tabel-laporan"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <script>
+    const PROJECT_ID = 'uqwxcvyvgfhzovqhodwc';
+    const SUPABASE_URL = 'https://' + PROJECT_ID + '.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_VnY04pjJjAf1-Kut-GePgg_mNrPCCrB';
+
+    const headers = {
+      'apikey': SUPABASE_KEY,
+      'Authorization': 'Bearer ' + SUPABASE_KEY,
+      'Content-Type': 'application/json',
+      'Prefer': 'return=representation'
+    };
+
+    async function api(table, method = 'GET', body = null, query = '') {
+      const opts = { method, headers };
+      if (body) opts.body = JSON.stringify(body);
+      const res = await fetch(SUPABASE_URL + '/rest/v1/' + table + query, opts);
+      return res.json();
+    }
+
+    let produkList = [];
+    let keranjang = [];
+    let kodeVoucherAktif = '';
+    const formatRp = (n) => 'Rp ' + Number(n).toLocaleString('id-ID');
+
+    function bukaHalaman(nama) {
+      ['toko', 'keranjang', 'admin'].forEach(v => document.getElementById('view-' + v).classList.add('hidden'));
+      document.getElementById('view-' + nama).classList.remove('hidden');
+      if (nama === 'keranjang') renderKeranjang();
+      muatDataCloud();
+    }
+
+    async function muatDataCloud() {
+      const prod = await api('produk', 'GET', null, '?order=id.desc');
+      produkList = Array.isArray(prod) ? prod : [];
+      renderEtalase();
+      renderAdminProduk();
+
+      const trx = await api('transaksi', 'GET', null, '?order=id.desc');
+      const trxList = Array.isArray(trx) ? trx : [];
+      renderAdminLaporan(trxList);
+
+      document.getElementById('stat-prod').innerText = produkList.length + ' Produk';
+      document.getElementById('stat-trx').innerText = trxList.length + ' Pesanan';
+      const omzet = trxList.reduce((s, i) => s + Number(i.total_harga), 0);
+      document.getElementById('stat-omzet').innerText = formatRp(omzet);
+    }
+
+    function ambilFotoAsli(nama) {
+      const n = nama.toLowerCase();
+      if (n.includes('macbook')) return 'macbook.jpg';
+      if (n.includes('rog')) return 'laptop.jpg';
+      if (n.includes('laptop') || n.includes('asus')) return 'laptopasus.jpg';
+      if (n.includes('i-phone')) return 'iphone.jpg';
+      if (n.includes('iphone')) return 'iphone15.jpg';
+      if (n.includes('tablet')) return 'samsung (2).jpg';
+      if (n.includes('galaxy') || n.includes('s24')) return 'samsung.jpg';
+      if (n.includes('tv') || n.includes('smart tv')) return 'tv.jpg';
+      if (n.includes('kulkas')) return 'kulkas.jpg';
+      if (n.includes('mesin cuci')) return 'mesincuci.jpg';
+      if (n.includes('ac ') || n.includes('daikin')) return 'ac.jpg';
+      if (n.includes('speaker') || n.includes('jbl')) return 'speaker.jpg';
+      if (n.includes('anker')) return 'powerbank (2).jpg';
+      if (n.includes('power bank')) return 'powerbank (3).jpg';
+      if (n.includes('usb')) return 'usb.jpg';
+      return 'powerbank (3).jpg';
+    }
+
+    function renderEtalase() {
+      const grid = document.getElementById('etalase-grid');
+      const q = (document.getElementById('search-input')?.value || '').toLowerCase();
+      grid.innerHTML = '';
+
+      produkList.forEach(p => {
+        if (!p.nama_produk.toLowerCase().includes(q)) return;
+        const habis = p.stok <= 0;
+        const hargaNormal = Math.round(Number(p.harga) * 1.12);
+        const tombol = habis
+          ? '<button disabled style="background:#cbd5e1; color:#64748b; width:100%;">Stok Habis</button>'
+          : '<button class="btn-primary" style="width:100%;" onclick="tambahKeranjang(' + p.id + ')">+ Tambah ke Keranjang</button>';
+
+        grid.innerHTML += '<div class="prod-card"><span class="disc-badge">PROMO 10%</span><div><img src="' + encodeURI(ambilFotoAsli(p.nama_produk)) + '" alt="' + p.nama_produk + '" class="prod-img"><div class="prod-title">' + p.nama_produk + '</div><div class="prod-old-price">' + formatRp(hargaNormal) + '</div><div class="prod-price">' + formatRp(p.harga) + '</div><div class="prod-stock">Sisa Stok: ' + p.stok + ' Unit</div></div>' + tombol + '</div>';
+      });
+    }
+
+    function tambahKeranjang(id) {
+      const prod = produkList.find(x => x.id === id);
+      if (!prod) return;
+      const ada = keranjang.find(k => k.id === id);
+      if (ada) {
+        if (ada.qty + 1 > prod.stok) return alert('Jumlah melebihi sisa stok!');
+        ada.qty++;
+      } else {
+        keranjang.push({ id: prod.id, nama: prod.nama_produk, harga: Number(prod.harga), stok: prod.stok, qty: 1 });
+      }
+      updateBadgeKeranjang();
+      alert(prod.nama_produk + ' ditambahkan ke keranjang!');
+    }
+
+    function updateBadgeKeranjang() {
+      const totalItem = keranjang.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('badge-cart').innerText = totalItem;
+    }
+
+    function hitungNominalDiskon(subtotal) {
+      if (kodeVoucherAktif === 'ELECTRO10') return Math.round(subtotal * 0.10);
+      if (kodeVoucherAktif === 'HEMAT500' && subtotal >= 2000000) return 500000;
+      return 0;
+    }
+
+    function terapkanDiskon() {
+      const kode = document.getElementById('input-voucher').value.trim().toUpperCase();
+      const subtotal = keranjang.reduce((s, i) => s + (i.harga * i.qty), 0);
+      const pesanEl = document.getElementById('pesan-voucher');
+
+      if (kode === 'ELECTRO10') {
+        kodeVoucherAktif = 'ELECTRO10';
+        pesanEl.style.color = '#059669';
+        pesanEl.innerText = '✅ Kode ELECTRO10 aktif! Anda hemat 10%.';
+      } else if (kode === 'HEMAT500') {
+        if (subtotal < 2000000) {
+          pesanEl.style.color = '#dc2626';
+          pesanEl.innerText = '❌ Minimal belanja Rp 2.000.000 untuk kode HEMAT500.';
+          return;
+        }
+        kodeVoucherAktif = 'HEMAT500';
+        pesanEl.style.color = '#059669';
+        pesanEl.innerText = '✅ Kode HEMAT500 aktif! Potongan Rp 500.000 diterapkan.';
+      } else {
+        kodeVoucherAktif = '';
+        pesanEl.style.color = '#dc2626';
+        pesanEl.innerText = '❌ Kode promo tidak valid. Coba ELECTRO10 atau HEMAT500.';
+      }
+      renderKeranjang();
+    }
+    function renderKeranjang() {
+      const tbody = document.getElementById('tabel-keranjang');
+      tbody.innerHTML = '';
+      let subtotal = 0;
+      if (keranjang.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#64748b;">Keranjang belanja masih kosong.</td></tr>';
+      }
+      keranjang.forEach((item, idx) => {
+        const sub = item.harga * item.qty;
+        subtotal += sub;
+        tbody.innerHTML += '<tr><td>' + item.nama + '</td><td>' + formatRp(item.harga) + '</td><td>' + item.qty + '</td><td><strong>' + formatRp(sub) + '</strong></td><td><button class="btn-danger" onclick="hapusItemKeranjang(' + idx + ')">Hapus</button></td></tr>';
+      });
+
+      const diskon = hitungNominalDiskon(subtotal);
+      const totalAkhir = Math.max(0, subtotal - diskon);
+
+      document.getElementById('subtotal-keranjang').innerText = formatRp(subtotal);
+      document.getElementById('diskon-keranjang').innerText = '- ' + formatRp(diskon);
+      document.getElementById('total-keranjang').innerText = formatRp(totalAkhir);
+    }
+
+    function hapusItemKeranjang(idx) {
+      keranjang.splice(idx, 1);
+      updateBadgeKeranjang();
+      renderKeranjang();
+    }
+
+    document.getElementById('form-checkout').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (keranjang.length === 0) return alert('Keranjang masih kosong! Silakan pilih produk terlebih dahulu.');
+
+      const nama = document.getElementById('chk-nama').value;
+      const hp = document.getElementById('chk-hp').value;
+      const alamat = document.getElementById('chk-alamat').value;
+      const metode = document.getElementById('chk-metode').value;
+
+      const subtotal = keranjang.reduce((s, i) => s + (i.harga * i.qty), 0);
+      const totalDiskon = hitungNominalDiskon(subtotal);
+      const rasioBayar = subtotal > 0 ? (subtotal - totalDiskon) / subtotal : 1;
+
+      const daftarBarangStr = keranjang.map(i => i.nama + ' (' + i.qty + 'x)').join(', ');
+      await api('pelanggan', 'POST', { nama_pelanggan: nama, no_hp: hp, alamat: alamat + ' | Order: ' + daftarBarangStr });
+
+      for (const item of keranjang) {
+        const hargaSetelahDiskon = Math.round(item.harga * item.qty * rasioBayar);
+        const labelPromo = totalDiskon > 0 ? ' [Promo ' + kodeVoucherAktif + ' | ' + metode + ']' : ' [' + metode + ']';
+        await api('transaksi', 'POST', {
+          nama_pelanggan: nama,
+          nama_produk: item.nama + labelPromo,
+          jumlah: item.qty,
+          total_harga: hargaSetelahDiskon
+        });
+        await api('produk', 'PATCH', { stok: item.stok - item.qty }, '?id=eq.' + item.id);
+      }
+
+      alert('Terima kasih ' + nama + '! Pesanan ElectroShop Anda berhasil diproses' + (totalDiskon > 0 ? ' dengan diskon ' + formatRp(totalDiskon) : '') + '.');
+      keranjang = [];
+      kodeVoucherAktif = '';
+      document.getElementById('input-voucher').value = '';
+      document.getElementById('pesan-voucher').innerText = '';
+      updateBadgeKeranjang();
+      e.target.reset();
+      bukaHalaman('toko');
+    });
+
+    document.getElementById('form-admin-login').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (document.getElementById('adm-email').value === 'admin@cloud.com' && document.getElementById('adm-pass').value === 'admin123') {
+        document.getElementById('admin-login-box').classList.add('hidden');
+        document.getElementById('admin-panel').classList.remove('hidden');
+        muatDataCloud();
+      } else {
+        alert('Email atau Password Admin salah!');
+      }
+    });
+
+    function logoutAdmin() {
+      document.getElementById('admin-panel').classList.add('hidden');
+      document.getElementById('admin-login-box').classList.remove('hidden');
+    }
+
+    document.getElementById('form-tambah-produk').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await api('produk', 'POST', {
+        nama_produk: document.getElementById('new-nama').value,
+        harga: Number(document.getElementById('new-harga').value),
+        stok: Number(document.getElementById('new-stok').value)
+      });
+      e.target.reset();
+      muatDataCloud();
+    });
+
+    function renderAdminProduk() {
+      const tbody = document.getElementById('admin-tabel-produk');
+      tbody.innerHTML = '';
+      produkList.forEach(p => {
+        tbody.innerHTML += '<tr><td>' + p.nama_produk + '</td><td>' + formatRp(p.harga) + '</td><td>' + p.stok + ' Unit</td><td><button class="btn-danger" onclick="hapusProduk(' + p.id + ')">Hapus</button></td></tr>';
+      });
+    }
+
+    async function hapusProduk(id) {
+      if (confirm('Hapus produk ini dari katalog?')) {
+        await api('produk', 'DELETE', null, '?id=eq.' + id);
+        muatDataCloud();
+      }
+    }
+
+    function renderAdminLaporan(list) {
+      const tbody = document.getElementById('admin-tabel-laporan');
+      tbody.innerHTML = '';
+      list.forEach(t => {
+        const tgl = new Date(t.tanggal).toLocaleDateString('id-ID');
+        tbody.innerHTML += '<tr><td>' + tgl + '</td><td>' + t.nama_pelanggan + '</td><td>' + t.nama_produk + '</td><td>' + t.jumlah + ' Unit</td><td><strong>' + formatRp(t.total_harga) + '</strong></td></tr>';
+      });
+    }
+
+    function cetakLaporan() {
+      const tabel = document.querySelector('#area-laporan table').outerHTML;
+      const win = window.open('', '', 'width=800,height=600');
+      win.document.write('<html><head><title>Laporan Penjualan ElectroShop</title><style>body{font-family:Arial,sans-serif;padding:24px;}table{width:100%;border-collapse:collapse;}th,td{border:1px solid #000;padding:8px;text-align:left;}th{background:#f3f4f6;}</style></head><body><h2>LAPORAN PENJUALAN E-COMMERCE</h2><p>ElectroShop - Toko Online Elektronik Berbasis Cloud</p>' + tabel + '</body></html>');
+      win.document.close();
+      win.focus();
+      win.print();
+      win.close();
+    }
+
+    muatDataCloud();
+  </script>
+</body>
+</html>
